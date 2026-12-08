@@ -70,12 +70,15 @@
 
         {% if sorted_tags.size > 0 %}
         <div class="nav-section">
-          <div class="nav-heading">Topics</div>
+          <div class="nav-heading">Topics <span class="nav-count">{{ sorted_tags.size }}</span></div>
           <div class="sidebar-tags">
-            {% for tag in sorted_tags %}
+            {% for tag in sorted_tags limit: 8 %}
               <a class="sidebar-tag" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %}<span class="sep">/</span>{% endunless %}
             {% endfor %}
           </div>
+          {% if sorted_tags.size > 8 %}
+            <a class="nav-more" href="{{ '/tags.html' | relative_url }}">All {{ sorted_tags.size }} topics &rarr;</a>
+          {% endif %}
         </div>
         {% endif %}
 
@@ -83,9 +86,12 @@
         {% if sorted_notes.size > 0 %}
         <div class="nav-section">
           <div class="nav-heading">Entries <span class="nav-count">{{ sorted_notes.size }}</span></div>
-          {% for note in sorted_notes %}
+          {% for note in sorted_notes limit: 12 %}
             <a class="nav-link {% if page.url == note.url %}active{% endif %}" href="{{ note.url | relative_url }}">{{ note.title }}</a>
           {% endfor %}
+          {% if sorted_notes.size > 12 %}
+            <a class="nav-more" href="{{ '/' | relative_url }}">All {{ sorted_notes.size }} entries &rarr;</a>
+          {% endif %}
         </div>
         {% endif %}
       </nav>

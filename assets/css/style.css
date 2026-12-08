@@ -264,6 +264,19 @@ a:hover {
   text-decoration: underline;
 }
 
+.nav-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.nav-more:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .sep {
   color: var(--ink-muted);
   user-select: none;
@@ -443,27 +456,111 @@ a:hover {
   font-size: 12.5px;
   color: var(--ink-muted);
   text-align: right;
+  white-space: nowrap;
+}
+
+.tag-more {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 /* === Topics Page === */
-.topic-index {
+.topic-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.topic-filter-input {
+  width: 100%;
+  padding: 9px 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  outline: none;
+}
+
+.topic-filter-input:focus { border-bottom-color: var(--accent); }
+
+.topic-alpha-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  padding-bottom: 24px;
-  margin-bottom: 36px;
+  gap: 4px 6px;
+}
+
+.alpha-btn {
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.alpha-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.alpha-btn.active {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.topic-directory {
+  margin-bottom: 32px;
+  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  font-size: 13.5px;
+}
+
+.topic-directory-summary {
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.topic-directory-summary:hover { color: var(--ink); }
+
+.topic-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 6px 16px;
+  padding: 8px 0 18px;
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: 13px;
 }
 
 .topic-index a {
   color: var(--ink-secondary);
   text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topic-index a:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.topic-empty {
+  color: var(--ink-muted);
+  font-size: 14px;
+  margin: 24px 0;
 }
 
 .topic-count {
@@ -545,6 +642,29 @@ a:hover {
 .tag-link:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.tags-expand-btn {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.tags-expand-btn:hover { text-decoration: underline; }
+
+.note-tags-drawer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
 }
 
 /* === Right TOC === */

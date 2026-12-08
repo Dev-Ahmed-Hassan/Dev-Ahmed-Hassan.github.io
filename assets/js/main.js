@@ -226,4 +226,74 @@
       });
     });
   }
+
+  // 6. Note Header Expandable Tags
+  const tagsExpandBtn = document.getElementById('tags-expand-btn');
+  const tagsDrawer = document.getElementById('note-tags-drawer');
+  if (tagsExpandBtn && tagsDrawer) {
+    const collapsedLabel = tagsExpandBtn.textContent;
+    tagsExpandBtn.addEventListener('click', () => {
+      const isHidden = tagsDrawer.hasAttribute('hidden');
+      if (isHidden) {
+        tagsDrawer.removeAttribute('hidden');
+        tagsExpandBtn.setAttribute('aria-expanded', 'true');
+        tagsExpandBtn.textContent = 'Show less';
+      } else {
+        tagsDrawer.setAttribute('hidden', '');
+        tagsExpandBtn.setAttribute('aria-expanded', 'false');
+        tagsExpandBtn.textContent = collapsedLabel;
+      }
+    });
+  }
+
+  // 7. Topics Page Live Filter + A-Z Letter Bar
+  const topicFilterInput = document.getElementById('topic-filter-input');
+  const topicAlphaBar = document.getElementById('topic-alpha-bar');
+  const topicItems = Array.from(document.querySelectorAll('[data-topic-item]'));
+  const topicGroups = Array.from(document.querySelectorAll('[data-topic-group]'));
+  const topicEmpty = document.getElementById('topic-empty');
+
+  if (topicFilterInput && topicAlphaBar && topicGroups.length > 0) {
+    let activeLetter = 'ALL';
+
+    // Build A-Z buttons only for letters that exist
+    const letters = Array.from(new Set(topicGroups.map((g) => g.dataset.letter))).sort();
+    ['ALL', ...letters].forEach((letter) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'alpha-btn' + (letter === 'ALL' ? ' active' : '');
+      btn.textContent = letter === 'ALL' ? 'All' : letter;
+      btn.addEventListener('click', () => {
+        activeLetter = letter;
+        topicAlphaBar.querySelectorAll('.alpha-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyTopicFilter();
+      });
+      topicAlphaBar.appendChild(btn);
+    });
+
+    function applyTopicFilter() {
+      const q = topicFilterInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      topicItems.forEach((el) => {
+        const match =
+          (activeLetter === 'ALL' || el.dataset.letter === activeLetter) &&
+          (!q || el.dataset.topicItem.includes(q));
+        el.hidden = !match;
+      });
+
+      topicGroups.forEach((el) => {
+        const match =
+          (activeLetter === 'ALL' || el.dataset.letter === activeLetter) &&
+          (!q || el.dataset.topicGroup.includes(q));
+        el.hidden = !match;
+        if (match) visibleCount++;
+      });
+
+      if (topicEmpty) topicEmpty.hidden = visibleCount > 0;
+    }
+
+    topicFilterInput.addEventListener('input', applyTopicFilter);
+  }
 })();
