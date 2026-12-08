@@ -16,19 +16,22 @@ permalink: /tags.html
 
 <header class="masthead">
   <h1>Topics</h1>
-  <p class="masthead-lead">{{ sorted_tags.size }} subjects across {{ site.notes.size }} entries. Filter by name or letter below.</p>
+  <p class="masthead-lead">{{ sorted_tags.size }} subjects across {{ site.notes.size }} entries. Filter by keyword or starting letter.</p>
 </header>
 
 {% if sorted_tags.size == 0 %}
   <p>No topics yet. Add <code>tags: [subject]</code> to a note's frontmatter.</p>
 {% else %}
   <div class="topic-controls">
-    <input type="text" id="topic-filter-input" class="topic-filter-input" placeholder="Filter {{ sorted_tags.size }} topics…" autocomplete="off">
+    <div class="topic-filter-wrap">
+      <input type="text" id="topic-filter-input" class="topic-filter-input" placeholder="Filter topics by name…" autocomplete="off">
+      <span class="topic-match-count" id="topic-match-count">{{ sorted_tags.size }} topics</span>
+    </div>
     <div class="topic-alpha-bar" id="topic-alpha-bar" role="group" aria-label="Filter by starting letter"></div>
   </div>
 
   <details class="topic-directory" {% if sorted_tags.size <= 24 %}open{% endif %}>
-    <summary class="topic-directory-summary">Directory ({{ sorted_tags.size }} topics)</summary>
+    <summary class="topic-directory-summary">Browse Directory ({{ sorted_tags.size }})</summary>
     <nav class="topic-index" id="topic-index" aria-label="Topic index">
       {% for tag in sorted_tags %}
         {% assign count = 0 %}

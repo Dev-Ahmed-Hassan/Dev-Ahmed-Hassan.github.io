@@ -472,19 +472,41 @@ a:hover {
   margin-bottom: 24px;
 }
 
+.topic-filter-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule-strong);
+  transition: border-color 0.16s ease;
+}
+
+.topic-filter-wrap:focus-within {
+  border-bottom-color: var(--accent);
+}
+
 .topic-filter-input {
-  width: 100%;
-  padding: 9px 0;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--rule-strong);
   outline: none;
+  appearance: none;
 }
 
-.topic-filter-input:focus { border-bottom-color: var(--accent); }
+.topic-filter-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.topic-match-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
 
 .topic-alpha-bar {
   display: flex;

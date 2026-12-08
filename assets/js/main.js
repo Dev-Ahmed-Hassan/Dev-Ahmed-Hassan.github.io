@@ -249,6 +249,7 @@
   // 7. Topics Page Live Filter + A-Z Letter Bar
   const topicFilterInput = document.getElementById('topic-filter-input');
   const topicAlphaBar = document.getElementById('topic-alpha-bar');
+  const topicMatchCount = document.getElementById('topic-match-count');
   const topicItems = Array.from(document.querySelectorAll('[data-topic-item]'));
   const topicGroups = Array.from(document.querySelectorAll('[data-topic-group]'));
   const topicEmpty = document.getElementById('topic-empty');
@@ -291,6 +292,9 @@
         if (match) visibleCount++;
       });
 
+      if (topicMatchCount) {
+        topicMatchCount.textContent = visibleCount === 1 ? '1 topic' : `${visibleCount} topics`;
+      }
       if (topicEmpty) topicEmpty.hidden = visibleCount > 0;
     }
 
