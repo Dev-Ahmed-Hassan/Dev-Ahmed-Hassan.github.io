@@ -1,0 +1,30 @@
+---
+layout: default
+title: Search
+permalink: /search.html
+---
+
+# Search Notes
+
+<input type="text" id="search-input" placeholder="Type to search...">
+<ul id="results"></ul>
+
+<script>
+fetch('/search.json')
+  .then(res => res.json())
+  .then(data => {
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('results');
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase();
+      results.innerHTML = '';
+      if (!q) return;
+      data.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q))
+        .forEach(n => {
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="${n.url}">${n.title}</a>`;
+          results.appendChild(li);
+        });
+    });
+  });
+</script>
