@@ -27,5 +27,6 @@ defaults:
 
 exclude:
   - README.md
+  - preview.html
   - Gemfile
   - Gemfile.lock

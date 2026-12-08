@@ -11,6 +11,24 @@
     });
   });
 
+  // 1b. Reading Style Switcher (Swiss / Handbook / Notebook)
+  const styleButtons = document.querySelectorAll('[data-style-opt]');
+  function syncStyleButtons() {
+    const active = document.documentElement.getAttribute('data-style') || 'swiss';
+    styleButtons.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-style-opt') === active);
+    });
+  }
+  styleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-style-opt');
+      document.documentElement.setAttribute('data-style', next);
+      localStorage.setItem('site-style', next);
+      syncStyleButtons();
+    });
+  });
+  syncStyleButtons();
+
   // 2. Mobile Sidebar Drawer
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
