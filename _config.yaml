@@ -1,6 +1,6 @@
 title: Research Notes
 description: Notes on whatever I find interesting
-theme: jekyll-theme-minimal
+theme: jekyll-hacker
 collections:
   notes:
     output: true
