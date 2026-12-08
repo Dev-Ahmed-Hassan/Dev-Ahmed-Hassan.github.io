@@ -1,31 +1,24 @@
 ---
 layout: default
-title: Home
+title: Index
 ---
 
-<section class="hero">
-  <h1>Research Notes</h1>
-  <p>A personal knowledge base of topics I find interesting — written in plain Markdown as a deliberate alternative to doom scrolling.</p>
-  <div class="hero-actions">
-    <a class="btn-primary" href="{{ '/tags.html' | relative_url }}">Browse by Topic</a>
-    <button class="btn-secondary search-trigger" type="button">Search Notes ( / )</button>
-  </div>
-</section>
+<header class="masthead">
+  <h1>{{ site.title }}</h1>
+  <p class="masthead-lead">A personal notebook of subjects worth studying slowly — written in plain Markdown.</p>
+</header>
 
-<h2 class="section-title">Recent Notes</h2>
+<h2 class="section-label">Recent Entries</h2>
 
 {% assign sorted = site.notes | sort: 'date' | reverse %}
-<div class="note-grid">
+<ul class="ledger">
   {% for note in sorted %}
-  <a class="note-card" href="{{ note.url | relative_url }}">
-    <div>
-      <div class="note-card-title">{{ note.title }}</div>
-      <div class="note-card-excerpt">{{ note.content | strip_html | truncatewords: 22 }}</div>
-    </div>
-    <div class="note-card-meta">
-      <span>{% if note.date %}{{ note.date | date: "%b %-d, %Y" }}{% endif %}</span>
-      <span>{{ note.tags | join: ", " }}</span>
-    </div>
-  </a>
+  <li class="ledger-row">
+    <a class="ledger-link" href="{{ note.url | relative_url }}">
+      <span class="ledger-date">{% if note.date %}{{ note.date | date: "%Y-%m-%d" }}{% else %}—{% endif %}</span>
+      <span class="ledger-title">{{ note.title }}</span>
+      <span class="ledger-tags">{{ note.tags | join: " · " }}</span>
+    </a>
+  </li>
   {% endfor %}
-</div>
+</ul>

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Topics & Tags
+title: Topics
 permalink: /tags.html
 ---
 
-<header class="note-header">
-  <h1>Topics &amp; Tags</h1>
-  <p class="note-meta">Browse research notes organized by subject.</p>
+<header class="masthead">
+  <h1>Topics</h1>
+  <p class="masthead-lead">Entries grouped by subject.</p>
 </header>
 
 {% assign all_tags = "" | split: "" %}
@@ -20,9 +20,9 @@ permalink: /tags.html
 {% assign sorted_tags = all_tags | sort_natural %}
 
 {% if sorted_tags.size == 0 %}
-  <p>No tagged notes yet. Add <code>tags: [topic]</code> to any note's frontmatter.</p>
+  <p>No topics yet. Add <code>tags: [subject]</code> to a note's frontmatter.</p>
 {% else %}
-  <div class="tag-cloud">
+  <nav class="topic-index" aria-label="Topic index">
     {% for tag in sorted_tags %}
       {% assign count = 0 %}
       {% for note in site.notes %}
@@ -30,29 +30,26 @@ permalink: /tags.html
           {% assign count = count | plus: 1 %}
         {% endif %}
       {% endfor %}
-      <a class="tag-pill" href="#{{ tag | slugify }}">#{{ tag }} ({{ count }})</a>
+      <a href="#{{ tag | slugify }}">{{ tag }} <span class="topic-count">({{ count }})</span></a>
     {% endfor %}
-  </div>
+  </nav>
 
   {% for tag in sorted_tags %}
-  <section class="tag-group">
-    <h2 id="{{ tag | slugify }}">#{{ tag }}</h2>
-    <div class="note-grid">
+  <section class="topic-group">
+    <h2 id="{{ tag | slugify }}">{{ tag }}</h2>
+    <ul class="ledger">
       {% for note in site.notes %}
         {% if note.tags contains tag %}
-        <a class="note-card" href="{{ note.url | relative_url }}">
-          <div>
-            <div class="note-card-title">{{ note.title }}</div>
-            <div class="note-card-excerpt">{{ note.content | strip_html | truncatewords: 20 }}</div>
-          </div>
-          <div class="note-card-meta">
-            <span>{% if note.date %}{{ note.date | date: "%b %-d, %Y" }}{% endif %}</span>
-            <span>Read &rarr;</span>
-          </div>
-        </a>
+        <li class="ledger-row">
+          <a class="ledger-link" href="{{ note.url | relative_url }}">
+            <span class="ledger-date">{% if note.date %}{{ note.date | date: "%Y-%m-%d" }}{% else %}—{% endif %}</span>
+            <span class="ledger-title">{{ note.title }}</span>
+            <span class="ledger-tags">{{ note.tags | join: " · " }}</span>
+          </a>
+        </li>
         {% endif %}
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endfor %}
 {% endif %}
