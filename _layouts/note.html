@@ -1,0 +1,78 @@
+---
+layout: default
+---
+
+<div class="note-layout">
+  <article class="note-article">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span>/</span>
+      <a href="{{ '/tags.html' | relative_url }}">Notes</a>
+      <span>/</span>
+      <span class="current">{{ page.title }}</span>
+    </nav>
+
+    <header class="note-header">
+      <h1>{{ page.title }}</h1>
+      <div class="note-meta">
+        {% if page.date %}
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        {% endif %}
+        {% assign words = content | number_of_words %}
+        {% assign mins = words | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        <span>· {{ mins }} min read</span>
+      </div>
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="tag-list">
+        {% for tag in page.tags %}
+          <a class="tag-pill" href="{{ '/tags.html' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="markdown-body" id="note-content">
+      {{ content }}
+    </div>
+
+    {% assign sorted_notes = site.notes | sort: 'date' | reverse %}
+    {% assign prev_note = nil %}
+    {% assign next_note = nil %}
+    {% assign found = false %}
+    {% for n in sorted_notes %}
+      {% if found and next_note == nil %}
+        {% assign next_note = n %}
+      {% endif %}
+      {% if n.url == page.url %}
+        {% assign found = true %}
+      {% elsif found == false %}
+        {% assign prev_note = n %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prev_note or next_note %}
+    <nav class="note-pager" aria-label="Note navigation">
+      {% if prev_note %}
+        <a class="pager-link prev" href="{{ prev_note.url | relative_url }}">
+          <span class="pager-label">Newer</span>
+          <span class="pager-title">&larr; {{ prev_note.title }}</span>
+        </a>
+      {% else %}
+        <div></div>
+      {% endif %}
+      {% if next_note %}
+        <a class="pager-link next" href="{{ next_note.url | relative_url }}">
+          <span class="pager-label">Older</span>
+          <span class="pager-title">{{ next_note.title }} &rarr;</span>
+        </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </article>
+
+  <aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list" id="toc-list"></ul>
+  </aside>
+</div>

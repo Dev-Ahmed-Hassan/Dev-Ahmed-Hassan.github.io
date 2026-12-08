@@ -4,27 +4,10 @@ title: Search
 permalink: /search.html
 ---
 
-# Search Notes
+<header class="note-header">
+  <h1>Search Notes</h1>
+  <p class="note-meta">Search across titles, tags, and full note contents.</p>
+</header>
 
-<input type="text" id="search-input" placeholder="Type to search...">
-<ul id="results"></ul>
-
-<script>
-fetch('/search.json')
-  .then(res => res.json())
-  .then(data => {
-    const input = document.getElementById('search-input');
-    const results = document.getElementById('results');
-    input.addEventListener('input', () => {
-      const q = input.value.toLowerCase();
-      results.innerHTML = '';
-      if (!q) return;
-      data.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q))
-        .forEach(n => {
-          const li = document.createElement('li');
-          li.innerHTML = `<a href="${n.url}">${n.title}</a>`;
-          results.appendChild(li);
-        });
-    });
-  });
-</script>
+<input type="text" id="search-input" class="search-page-input" placeholder="Type to search (or press / anywhere)..." autofocus>
+<ul id="results" class="search-results-list"></ul>

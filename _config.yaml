@@ -1,7 +1,0 @@
-title: Research Notes
-description: Notes on whatever I find interesting
-theme: jekyll-theme-hacker
-collections:
-  notes:
-    output: true
-    permalink: /notes/:name/
