@@ -7,7 +7,7 @@ tags: [aviation, military]
 ## How can planes be "Invisible"? 
 For a plane to be invisible, it has to hide itself from infrared and radar sensors. The following is a case study on different aspects of F-117 Nighthawk - The first US based stealth fighter jet.
 
-![f-117 nighthawk's prototype being tested for rcs](assets/images/f-117-nighthawk-being-tested-to-determine-its-radar-cross-section.jpg)
+![f-117 nighthawk's prototype being tested for rcs](assets/images/f-117-model-rcs.jpg)
 
 
 ## Was stealth necessary?
