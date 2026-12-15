@@ -8,7 +8,7 @@ tags: [aviation, military]
 For a plane to be invisible, it has to hide itself from infrared and radar sensors. The following is a case study on different aspects of F-117 Nighthawk - The first US based stealth fighter jet.
 
 ![f-117 nighthawk's prototype being tested for rcs](/assets/images/f-117-model-rcs.jpg)
-*caption for the plane in here*
+<p align="center"><em>F-117 Nighthawk prototype up for RCS testing</em></p>
 
 ## Was stealth necessary?
 By World War 2, radars were strong enough to detect a fighter jet from miles away. Germany, US, Britain and other nations had radars intercepting aircrafts from 150 miles away! To slip past that much distance, stealth was the only way out.
@@ -24,26 +24,10 @@ Developed by Skunk Works in 1955, U-2 is a high altitude surveillance and reconn
 
 > Detection was not a problem, the altitude was. Fighter jets couldn't reach that height and the SAMs weren't ready yet.
 
-|![U-2 Flight](/assets/images/U-2.jpg)|
-|:--:|
-|*Centered caption for the pic here!*|
-
-
 
 
 ![U-2 Flight](/assets/images/U-2.jpg)
-<div style="text-align: center"><em>Centered caption for the pic here!</em></div>
-
-
-![U-2 Flight](/assets/images/U-2.jpg)
-<p align="center"><em>Centered caption for the pic here!</em></p>
-
-
-## Reference Image
-<figure>
-  <img src="/assets/images/U-2.jpg" alt="U-2 in flight">
-  <figcaption>Figure 1: U-2 at high altitude.</figcaption>
-</figure>
+<p align="center"><em>A Lockheed U-2 in flight</em></p>
 
 
 
