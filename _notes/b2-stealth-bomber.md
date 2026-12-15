@@ -25,6 +25,7 @@ Developed by Skunk Works in 1955, U-2 is a high altitude surveillance and reconn
 > Detection was not a problem, the altitude was. Fighter jets couldn't reach that height and the SAMs weren't ready yet.
 
 |![U-2 Flight](/assets/images/U-2.jpg)|
+||
 |*Centered caption for the pic here!*|
 
 
