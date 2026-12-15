@@ -32,7 +32,7 @@ Developed by Skunk Works in 1955, U-2 is a high altitude surveillance and reconn
 Since the plane was detectable, the stealth of the plane was compromized. US covered it up by immediately launching Project Rainbow. 
 
 #### Project Rainbow
-The purpose of this project was to make the RSC of the plane smaller so that its detection is minimal. 
+The purpose of this project was to make the RCS of the plane smaller so that its detection is minimal. 
 
 * **Wallpaper**: The idea was to coat absorption material onto the fuselage. Lincoln Lab and Lockheed developed a conductive pattern printed on a flexible sheet (grid) and glued to a honeycomb that was applied to the aircraft; effective against higher frequency radars.
 * **Trapeze**: An arrangement of a wire and fiber glass along the leading and trailing edges of the wings to reduce VHF(very high frequency) reflections.
@@ -43,26 +43,26 @@ The purpose of this project was to make the RSC of the plane smaller so that its
 ![U-2 Parked](/assets/images/Lockheed_U-2_images/U2-024.png)
 <p align="center"><em>A Lockheed U-2 Parked</em></p>
 
-In, 1960, North American Alliance published news papers accusing US of conduting military operations on international altitudes above 65k feet.
+In May 1957, the North American Newspaper Alliance published a syndicated article reporting that U-2s flew above 65,000 feet for the U.S. Air Force, mapping large areas for missile warfare. It was the first reasonably accurate public account of the aircraft's capabilities.
 
-Then US attempted the most ambitious mission in the history of U-2. The plan was for the pilot - Frank Powers, to fly to Bodo, Norway over the Soviet air-space starting from Peshawar, Pakistan. He took off on 1st of May, 1960. Now there are two prespectives on what happened next, one coming from the US and one from the Soviet. 
+Then US attempted the most ambitious mission in the history of U-2. The plan was for the pilot - Frank Powers, to fly to Bodo, Norway over the Soviet air-space starting from Peshawar, Pakistan. He took off on 1st of May, 1960. Now there are two perspectives on what happened next, one coming from the US and one from the Soviet. 
 
 #### US version
-The pilot pulled the throttle and everything was going normal but suddenly the aircraft's nose started to drop and wings snapped. The cabin depressurized and Powers reched for emergency oxygen supply. The cockpit was pointing upwards and aircraft spinning. Ejection was nearly impossible due to centrifugal forces so he had to climb out of the pit manually.
+The pilot pulled the throttle and everything was going normal but suddenly the aircraft's nose started to drop and wings snapped. The cabin depressurized and Powers reached for emergency oxygen supply. The cockpit was pointing upwards and aircraft spinning. Ejection was nearly impossible due to centrifugal forces so he had to climb out of the pit manually.
 
 #### Soviet version
 Soviet detected the aircraft and shot it with a S-75 Dvina missile, capturing Powers.
 
-What ever the case might be, the aftermath was that US unaware of the capture of Powers, quickly tried to cover the incident up by putting NASA's logo on a U-2 aircraft and framing it as a space and weather surveillance tech instead of spy tech. Soviets didn't respond immediately and let the US spread their propoganda and then came out with the news of capture of Powers, who was later exchanged for Rudolf Abel. After this incident, US had to stop its overflight operations over Soviet airspace.
+What ever the case might be, the aftermath was that US unaware of the capture of Powers, quickly tried to cover the incident up by putting NASA's logo on a U-2 aircraft and framing it as a space and weather surveillance tech instead of spy tech. Soviets didn't respond immediately and let the US spread their propaganda and then came out with the news of capture of Powers, who was later exchanged for Rudolf Abel. After this incident, US had to stop its overflight operations over Soviet airspace.
 
 ![NASA Coverup illustration](/assets/images/Lockheed_U-2_images/U2-102.png)
 <p align="center"><em>Funny illustration of the NASA coverup for spy operations</em></p>
 
-In 1962, Charles Maultsby was tasked with a flight to North Pole as a broader mission to track Soviet nuclear tests. There wasn't any GPS and he was too far up North for his compass to work accurately. So, he had to rely on stars to navigate. While returning, the Aurora Borealis made it impossible for him to distinguish between stars and he stumbled directly into Soviet airspace. His communications were also muddled by Soviets tricking him to head deeper into their teritory. Mig-19s from various bases ambushed the plane but due to the altitude thresholds, they were forced to be 10,000 feet below the U-2. Maultsby realized that he can't do this forever, so he killed his engines and let the plane guide, and it didn't decend for about 10 minutes and like this he managed to get into his own home being accompanied by F-102s. 
+In 1962, Charles Maultsby was tasked with a flight to North Pole as a broader mission to track Soviet nuclear tests. There wasn't any GPS and he was too far up North for his compass to work accurately. So, he had to rely on stars to navigate. While returning, the Aurora Borealis made it impossible for him to distinguish between stars and he stumbled directly into Soviet airspace. His communications were also muddled by Soviets tricking him to head deeper into their territory. Mig-19s from various bases ambushed the plane but due to the altitude thresholds, they were forced to be 10,000 feet below the U-2. Maultsby realized that he can't do this forever, so he killed his engines and let the plane glide, and it didn't descent for about 10 minutes and like this he managed to get into his own home being accompanied by F-102s. 
 
 #### Technical Details
 * The biggest problem for this aircraft to be practical, was its altitude. At 70,000 feet, the air pressure becomes so low that it can make the pilot's blood boil so they have to be in pressurized suits. 
-* A very quick decent or accent can cause decompression problems similar to underwater diving.
+* A very quick decent or ascent can cause decompression problems similar to underwater diving.
 * Due to light airframe and low pressure, the aircraft found itself in a specific safe speed range - also called the **coffin corner**. Its value is 6 knots - about 11km/h; go below it, and the aircraft stalls; go above it, and the aircraft's structure falls apart.
 * Improvements were made with time, increasing its altitude by 4000 feet and range by about 4000 miles. 
 * The idea of it being on aircraft carriers was rejected because of its negligible addition to the range of aircraft. 
@@ -76,14 +76,6 @@ In 1962, Charles Maultsby was tasked with a flight to North Pole as a broader mi
 
 
 
-62 north poll incident
-50 soviet tests
-height decompression problems
-area 51 test flights
-6 knot coffin corner
-62 incident, NASA weather plane 
-U-2S and camera newspaper headline power
-Aircraft carriers attempted
 
 Hook: a short scene or puzzle, e.g. the F-117 flying over Baghdad in 1991 largely unharmed.
 Why stealth was needed: heavy aircraft losses to surface-to-air missiles (Vietnam, 1973 Yom Kippur War) pushed the US toward low observability.
