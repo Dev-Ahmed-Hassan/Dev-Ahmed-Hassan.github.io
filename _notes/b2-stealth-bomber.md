@@ -68,7 +68,7 @@ In 1962, Charles Maultsby was tasked with a flight to North Pole as a broader mi
 * The idea of it being on aircraft carriers was rejected because of its negligible addition to the range of aircraft. 
 
 
-> Most of the above presented information is taken from the book Unlimited Horizons Design and Development of the U-2. Along with other sources on the internet. Same goes with the images presented on this page. 
+> Most of the above presented information is taken from the book Unlimited Horizons Design and Development of the U-2. Along with other sources on the internet. Same goes for the images presented on this page. 
 
 > For more images, you can refer [here](https://github.com/Dev-Ahmed-Hassan/Dev-Ahmed-Hassan.github.io/tree/main/assets/images/Lockheed_U-2_images)
 
